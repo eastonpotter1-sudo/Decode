@@ -158,7 +158,11 @@ private ElapsedTime runtime = new ElapsedTime();
 
        // shootingservo.setPosition(0.4);
 
-        driveStraight(DRIVE_SPEED, 25, 0.0);
+        driveStraight(DRIVE_SPEED, 15, 0.0);
+        sleep(30);
+        telemetry.addData("Path", "Complete");
+        telemetry.update();
+        sleep(1000);
 
     }
 
