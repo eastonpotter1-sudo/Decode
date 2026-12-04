@@ -3,6 +3,7 @@ package biobuzz;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -13,7 +14,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 
-@Autonomous(name="square_side_park_only_auto", group="Robot")
+@Autonomous(name="line_side_park", group="Robot")
 
 public class square_side_park_only_auto extends LinearOpMode {
 
@@ -156,10 +157,10 @@ private ElapsedTime runtime = new ElapsedTime();
 
         waitForStart();
 
-       // shootingservo.setPosition(0.4);
 
-        driveStraight(DRIVE_SPEED, 15, 0.0);
-        sleep(30);
+
+        sleep(300);
+        driveforwardtemp();
         telemetry.addData("Path", "Complete");
         telemetry.update();
         sleep(1000);
@@ -239,6 +240,22 @@ private ElapsedTime runtime = new ElapsedTime();
 
         }
     }
+    public void driveforwardtemp() {
+        runtime.reset();
+        while (opModeIsActive()){
+            if (runtime.seconds() <1.4){
+                frontLeftDrive.setPower(.5);
+                frontRightDrive.setPower(.5);
+                backLeftDrive.setPower(.5);
+                backRightDrive.setPower(.5);
+            }
+            else {frontLeftDrive.setPower(0);
+                frontRightDrive.setPower(0);
+                backLeftDrive.setPower(0);
+                backRightDrive.setPower(0);
+                return;
+            }
+        }}
     public void spinleft() {
         runtime.reset();
         while (opModeIsActive()){

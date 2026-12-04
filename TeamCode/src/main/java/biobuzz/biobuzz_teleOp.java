@@ -140,24 +140,24 @@ public class biobuzz_teleOp extends LinearOpMode {
             backLeftDrive.setPower(backLeftPower);
             backRightDrive.setPower(backRightPower);
 
-            int[] speedleftarray ={0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100, 1150, 1200, 1250};
-            int[] speedrightarray ={0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100, 1150, 1200, 1250};
-
-          int currentindexleft =0;
-          int currentindexright =0;
-
-           if (gamepad2.dpadUpWasPressed()) {
-                currentindexleft++;
-                    if (currentindexleft >= speedleftarray.length);
-            } if (gamepad2.dpadDownWasPressed()) {
-                currentindexleft--;
-            } if (gamepad2.dpadLeftWasPressed()) {
-                currentindexright++;
-           } if (gamepad2.dpadRightWasPressed()) {
-                currentindexright--;
-            }
-            int speedleft =1250 + speedleftarray[currentindexleft];
-            int speedright=1400+ speedrightarray[currentindexright];
+           // int[] speedleftarray ={0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100, 1150, 1200, 1250};
+//            int[] speedrightarray ={0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100, 1150, 1200, 1250};
+//
+ //          int currentindexleft =0;
+//          int currentindexright =0;
+//
+ //           if (gamepad2.dpadUpWasPressed()) {
+//                currentindexleft++;
+//                    if (currentindexleft >= speedleftarray.length);
+//            } if (gamepad2.dpadDownWasPressed()) {
+//                currentindexleft--;
+//            } if (gamepad2.dpadLeftWasPressed()) {
+//                currentindexright++;
+//           } if (gamepad2.dpadRightWasPressed()) {
+//                currentindexright--;
+ //           }
+            int speedleft =1450;
+            int speedright=1900;
 
 
             // Show the elapsed game time and wheel power.
@@ -196,7 +196,7 @@ public class biobuzz_teleOp extends LinearOpMode {
                 intakemotor.setDirection(DcMotorSimple.Direction.REVERSE);
                 intakemotor.setVelocity(-1000);
             } else {intakemotor.setPower(0);}
-            if (gamepad2.y){
+            if (gamepad2.left_stick_y> 0.5){
                 intakeservo.setPower(-1);
             }else {
                 intakeservo.setPower(0);
