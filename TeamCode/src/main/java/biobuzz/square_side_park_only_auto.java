@@ -3,6 +3,7 @@ package biobuzz;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -25,7 +26,8 @@ public class square_side_park_only_auto extends LinearOpMode {
     private DcMotorEx shootingmotorbottom = null;
     private DcMotorEx shootingmotortop = null;
     private DcMotorEx intakemotor = null;
-    //private Servo shootingservo = null;
+    private CRServo outakeservotop = null;
+    private CRServo outakeservobottom = null;
     private IMU             imu         = null;      // Control/Expansion Hub IMU
 
     private double          headingError  = 0;
@@ -77,7 +79,8 @@ private ElapsedTime runtime = new ElapsedTime();
         backRightDrive= hardwareMap.get(DcMotor.class, "backright_drive");
         shootingmotorbottom = hardwareMap.get(DcMotorEx.class, "shooting_motor_left");
         shootingmotortop = hardwareMap.get(DcMotorEx.class, "shooting_motor_right");
-       // shootingservo= hardwareMap.get(Servo.class, "shooting_servo");
+        outakeservotop = hardwareMap.get(CRServo.class, "outake_servo_top");
+        outakeservobottom = hardwareMap.get(CRServo.class, "outake_servo_bottom");
         intakemotor= hardwareMap.get(DcMotorEx.class, "intake_motor");
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
@@ -255,7 +258,7 @@ private ElapsedTime runtime = new ElapsedTime();
                 return;
             }
         }}
-    public void spinleft() {
+    public void spinbottom() {
         runtime.reset();
         while (opModeIsActive()){
             if (runtime.seconds() <.5){
@@ -266,9 +269,7 @@ private ElapsedTime runtime = new ElapsedTime();
                 return;
             }
         }}
-
-
-    public void spinright() {
+    public void spintop() {
         runtime.reset();
         while (opModeIsActive()){
             if (runtime.seconds() <.5){
@@ -293,29 +294,33 @@ private ElapsedTime runtime = new ElapsedTime();
             }
         }}
 
-    public void shootleft() {
+    public void shootbottom() {
         runtime.reset();
         while (opModeIsActive()){
-        if (runtime.seconds() <4){
-            shootingmotorbottom.setVelocity(2250);
-            intakemotor.setVelocity(2000);
-        }
-        else {
-            shootingmotorbottom.setVelocity(0);
-            intakemotor.setVelocity(0);
-            return;
-        }
-    }}
-    public void shootright() {
+            if (runtime.seconds() <4){
+                shootingmotorbottom.setVelocity(2250);
+                intakemotor.setVelocity(2000);
+                outakeservobottom.setPower(1000);
+            }
+            else {
+                shootingmotorbottom.setVelocity(0);
+                intakemotor.setVelocity(0);
+                outakeservobottom.setPower(0);
+                return;
+            }
+        }}
+    public void shoottop() {
         runtime.reset();
         while (opModeIsActive()){
             if (runtime.seconds() <4){
                 shootingmotortop.setVelocity(2500);
                 intakemotor.setVelocity(2000);
+                outakeservotop.setPower(1000);
             }
             else {
                 shootingmotortop.setVelocity(0);
                 intakemotor.setVelocity(0);
+                outakeservotop.setPower(0);
                 return;
             }
         }}
@@ -326,11 +331,15 @@ private ElapsedTime runtime = new ElapsedTime();
                 shootingmotorbottom.setVelocity(2250);
                 shootingmotortop.setVelocity(2500);
                 intakemotor.setVelocity(2000);
+                outakeservobottom.setPower(1000);
+                outakeservotop.setPower(1000);
             }
             else {
                 shootingmotortop.setVelocity(0);
                 shootingmotorbottom.setVelocity(0);
                 intakemotor.setVelocity(0);
+                outakeservobottom.setPower(0);
+                outakeservotop.setPower(0);
                 return;
             }
         }}

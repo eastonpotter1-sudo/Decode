@@ -33,7 +33,6 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 
@@ -49,7 +48,8 @@ public class biobuzz_teleOp extends LinearOpMode {
     private DcMotorEx shootingmotorbottom = null;
     private DcMotorEx shootingmotortop = null;
     private DcMotorEx intakemotor = null;
-   private CRServo intakeservo = null;
+   private CRServo outakeservotop = null;
+    private CRServo outakeservobottom = null;
 
     @Override
     public void runOpMode() {
@@ -63,8 +63,8 @@ public class biobuzz_teleOp extends LinearOpMode {
         shootingmotortop= hardwareMap.get(DcMotorEx.class, "shooting_motor_left");
         shootingmotorbottom= hardwareMap.get(DcMotorEx.class, "shooting_motor_right");
         intakemotor= hardwareMap.get(DcMotorEx.class, "intake_motor");
-       intakeservo= hardwareMap.get(CRServo.class, "intake_servo");
-
+       outakeservotop = hardwareMap.get(CRServo.class, "outake_servo_top");
+        outakeservobottom = hardwareMap.get(CRServo.class, "outake_servo_bottom");
 
         shootingmotorbottom.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         shootingmotortop.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -174,33 +174,34 @@ public class biobuzz_teleOp extends LinearOpMode {
             telemetry.update();
 
 
-            if (gamepad2.left_trigger > .05) {
+            if (gamepad2.right_trigger > .05) {
                 shootingmotorbottom.setVelocity(speedleft);
             } else {shootingmotorbottom.setVelocity(0);}
 
-            if (gamepad2.right_trigger > .05) {
+            if (gamepad2.left_trigger > .05) {
                 shootingmotortop.setVelocity(speedright);
             } else {shootingmotortop.setVelocity(0);}
 
-            if (gamepad2.dpad_up) {
 
-            }
-
-            if (gamepad2.b){
+            if (gamepad2.left_stick_y > .3){
                 intakemotor.setDirection(DcMotorSimple.Direction.FORWARD);
                 intakemotor.setVelocity(-1000);
 
+            } else if (gamepad2.left_stick_y < -.3) {
+                intakemotor.setDirection(DcMotorSimple.Direction.REVERSE);
+                intakemotor.setVelocity(-1000);
             } else {
                 intakemotor.setPower(0);
             }
-            if (gamepad2.x){
-                intakemotor.setDirection(DcMotorSimple.Direction.REVERSE);
-                intakemotor.setVelocity(-1000);
-            } else {intakemotor.setPower(0);}
-            if (gamepad2.left_stick_y> 0.5){
-                intakeservo.setPower(-1);
-            }else {
-                intakeservo.setPower(0);
+
+
+            if (gamepad2.right_stick_y> 0.3) {
+                outakeservotop.setPower(1);
+            } else if (gamepad2.right_stick_y< -0.3) {
+                outakeservobottom.setPower(1);
+            } else {
+                outakeservotop.setPower(0);
+                outakeservobottom.setPower(0);
             }
 
     }}}
