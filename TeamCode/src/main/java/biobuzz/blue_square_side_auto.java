@@ -3,11 +3,9 @@ package biobuzz;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
@@ -71,8 +69,8 @@ public class blue_square_side_auto extends LinearOpMode {
     private DcMotor backLeftDrive = null;
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
-    private DcMotorEx shootingmotorleft = null;
-    private DcMotorEx shootingmotorright = null;
+    private DcMotorEx shootingmotorbottom = null;
+    private DcMotorEx shootingmotortop = null;
     private DcMotorEx intakemotor = null;
    // private CRServo intakeservo = null;
     private IMU             imu         = null;      // Control/Expansion Hub IMU
@@ -124,8 +122,8 @@ public class blue_square_side_auto extends LinearOpMode {
         frontRightDrive = hardwareMap.get(DcMotor.class, "frontright_drive");
         backLeftDrive = hardwareMap.get(DcMotor.class, "backleft_drive");
         backRightDrive= hardwareMap.get(DcMotor.class, "backright_drive");
-        shootingmotorleft= hardwareMap.get(DcMotorEx.class, "shooting_motor_left");
-        shootingmotorright= hardwareMap.get(DcMotorEx.class, "shooting_motor_right");
+        shootingmotorbottom = hardwareMap.get(DcMotorEx.class, "shooting_motor_left");
+        shootingmotortop = hardwareMap.get(DcMotorEx.class, "shooting_motor_right");
         //intakeservo= hardwareMap.get(CRServo.class, "intake_servo");
         intakemotor= hardwareMap.get(DcMotorEx.class, "intake_motor");
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
@@ -137,8 +135,8 @@ public class blue_square_side_auto extends LinearOpMode {
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
 
-        shootingmotorleft.setDirection(DcMotor.Direction.REVERSE);
-        shootingmotorright.setDirection(DcMotor.Direction.FORWARD);
+        shootingmotorbottom.setDirection(DcMotor.Direction.REVERSE);
+        shootingmotortop.setDirection(DcMotor.Direction.FORWARD);
         intakemotor.setDirection(DcMotor.Direction.FORWARD);
         /* The next two lines define Hub orientation.
          * The Default Orientation (shown) is when a hub is mounted horizontally with the printed logo pointing UP and the USB port pointing FORWARD.
@@ -159,16 +157,16 @@ public class blue_square_side_auto extends LinearOpMode {
         frontRightDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         backLeftDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         backRightDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        shootingmotorleft.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        shootingmotorright.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        shootingmotorbottom.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        shootingmotortop.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         intakemotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
         frontLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         frontRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shootingmotorleft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shootingmotorright.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intakemotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -176,8 +174,8 @@ public class blue_square_side_auto extends LinearOpMode {
         backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
 
-        shootingmotorleft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        shootingmotorright.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
+        shootingmotorbottom.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        shootingmotortop.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
         intakemotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
 
         runtime.reset();
@@ -193,8 +191,8 @@ public class blue_square_side_auto extends LinearOpMode {
         frontRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shootingmotorleft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shootingmotorright.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intakemotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         imu.resetYaw();
 
@@ -301,7 +299,7 @@ public class blue_square_side_auto extends LinearOpMode {
         runtime.reset();
         while (opModeIsActive()){
             if (runtime.seconds() <.5){
-                shootingmotorleft.setVelocity(2250);
+                shootingmotorbottom.setVelocity(2250);
             }
 
             else {
@@ -314,7 +312,7 @@ public class blue_square_side_auto extends LinearOpMode {
         runtime.reset();
         while (opModeIsActive()){
             if (runtime.seconds() <.5){
-                shootingmotorright.setVelocity(2500);
+                shootingmotortop.setVelocity(2500);
             }
 
             else {
@@ -325,8 +323,8 @@ public class blue_square_side_auto extends LinearOpMode {
         runtime.reset();
         while (opModeIsActive()){
             if (runtime.seconds() <.5){
-                shootingmotorleft.setVelocity(2250);
-                shootingmotorright.setVelocity(2500);
+                shootingmotorbottom.setVelocity(2250);
+                shootingmotortop.setVelocity(2500);
 
             }
 
@@ -339,12 +337,12 @@ public class blue_square_side_auto extends LinearOpMode {
         runtime.reset();
         while (opModeIsActive()){
             if (runtime.seconds() <4){
-                shootingmotorleft.setVelocity(2250);
+                shootingmotorbottom.setVelocity(2250);
                 intakemotor.setVelocity(2000);
               //  intakeservo.setPower(1000);
             }
             else {
-                shootingmotorleft.setVelocity(0);
+                shootingmotorbottom.setVelocity(0);
                 intakemotor.setVelocity(0);
              //   intakeservo.setPower(0);
                 return;
@@ -354,12 +352,12 @@ public class blue_square_side_auto extends LinearOpMode {
         runtime.reset();
         while (opModeIsActive()){
             if (runtime.seconds() <4){
-                shootingmotorright.setVelocity(2500);
+                shootingmotortop.setVelocity(2500);
                 intakemotor.setVelocity(2000);
                 //intakeservo.setPower(1000);
             }
             else {
-                shootingmotorright.setVelocity(0);
+                shootingmotortop.setVelocity(0);
                 intakemotor.setVelocity(0);
                 //intakeservo.setPower(0);
                 return;
@@ -369,14 +367,14 @@ public class blue_square_side_auto extends LinearOpMode {
         runtime.reset();
         while (opModeIsActive()){
             if (runtime.seconds() <4){
-                shootingmotorleft.setVelocity(2250);
-                shootingmotorright.setVelocity(2500);
+                shootingmotorbottom.setVelocity(2250);
+                shootingmotortop.setVelocity(2500);
                 intakemotor.setVelocity(2000);
                 //intakeservo.setPower(1000);
             }
             else {
-                shootingmotorright.setVelocity(0);
-                shootingmotorleft.setVelocity(0);
+                shootingmotortop.setVelocity(0);
+                shootingmotorbottom.setVelocity(0);
                 intakemotor.setVelocity(0);
               //  intakeservo.setPower((1000));
                 return;
@@ -449,8 +447,8 @@ public class blue_square_side_auto extends LinearOpMode {
             frontRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            shootingmotorleft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            shootingmotorright.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         }
     }
 
@@ -505,8 +503,8 @@ public class blue_square_side_auto extends LinearOpMode {
             frontRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            shootingmotorleft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            shootingmotorright.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         }
     }
     public void strafeleft(double maxDriveSpeed,
@@ -560,8 +558,8 @@ public class blue_square_side_auto extends LinearOpMode {
             frontRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            shootingmotorleft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            shootingmotorright.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         }
     }
     public void driveStraightIntake(double maxDriveSpeed,
@@ -620,8 +618,8 @@ public class blue_square_side_auto extends LinearOpMode {
             frontRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            shootingmotorleft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            shootingmotorright.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         }
     }
     public void turnToHeading(double maxTurnSpeed, double heading) {
