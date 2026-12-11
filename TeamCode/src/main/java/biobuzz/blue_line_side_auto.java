@@ -219,13 +219,12 @@ private ElapsedTime runtime = new ElapsedTime();
         driveStraight(DRIVE_SPEED, 5, 0.0);
         spinbottom();
         shootbottom();
-        turnToHeading( TURN_SPEED, 90);
-        driveStraightIntake(DRIVE_SPEED, 36, 90);
-        straferight(DRIVE_SPEED, 40, 90);
-        driveStraightIntake(DRIVE_SPEED, 16, 90);
-        driveStraight(DRIVE_SPEED, -5, 90);
-        turnToHeading( TURN_SPEED, 0);
-        driveStraightIntake(DRIVE_SPEED, 48, 0);
+        strafeleft(DRIVE_SPEED, 43, 0.0);
+        driveStraight(DRIVE_SPEED, 115, 0);
+
+
+
+
 
         telemetry.addData("Path", "Complete");
         telemetry.update();

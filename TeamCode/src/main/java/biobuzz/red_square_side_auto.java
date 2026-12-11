@@ -165,13 +165,8 @@ public class red_square_side_auto extends LinearOpMode {
         spinbottom();
         shootbottom();
         driveStraight(DRIVE_SPEED, 10, 0.0);
-        turnToHeading( TURN_SPEED, 90);
-        driveStraight(DRIVE_SPEED, 9, 90);
-        turnToHeading( TURN_SPEED, 180);
-        driveStraightIntake(DRIVE_SPEED, 12, 180);
-        driveStraight(DRIVE_SPEED, -20, 180);
-        turnToHeading( TURN_SPEED, 90);
-        driveStraight(DRIVE_SPEED, 38, 90);
+        strafeleft(DRIVE_SPEED, 40, 0.0);
+        driveStraight(DRIVE_SPEED, -10, 0.0);
         telemetry.addData("Path", "Complete");
         telemetry.update();
         sleep(1000);  // Pause to display last telemetry message.
