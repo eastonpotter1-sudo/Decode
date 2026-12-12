@@ -74,7 +74,7 @@ public class blue_square_side_auto extends LinearOpMode {
  //   private DcMotorEx shootingmotortop = null;
     private DcMotorEx intakemotor = null;
  //   private CRServo outakeservotop = null;
- //   private CRServo outakeservobottom = null;
+    private CRServo outakeservobottom = null;
     private IMU             imu         = null;      // Control/Expansion Hub IMU
 
     private double          headingError  = 0;
@@ -127,7 +127,7 @@ public class blue_square_side_auto extends LinearOpMode {
         shootingmotorbottom = hardwareMap.get(DcMotorEx.class, "shooting_motor_left");
    //     shootingmotortop = hardwareMap.get(DcMotorEx.class, "shooting_motor_right");
    //     outakeservotop = hardwareMap.get(CRServo.class, "outake_servo_top");
-   //     outakeservobottom = hardwareMap.get(CRServo.class, "outake_servo_bottom");
+        outakeservobottom = hardwareMap.get(CRServo.class, "outake_servo_bottom");
         intakemotor= hardwareMap.get(DcMotorEx.class, "intake_motor");
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
@@ -335,12 +335,12 @@ public class blue_square_side_auto extends LinearOpMode {
             if (runtime.seconds() <4){
                 shootingmotorbottom.setVelocity(2250);
                 intakemotor.setVelocity(2000);
-//                outakeservobottom.setPower(1000);
+                outakeservobottom.setPower(1000);
             }
            else {
                 shootingmotorbottom.setVelocity(0);
                 intakemotor.setVelocity(0);
-//                outakeservobottom.setPower(0);
+               outakeservobottom.setPower(0);
                 return;
             }
         }}

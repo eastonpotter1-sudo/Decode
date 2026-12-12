@@ -36,7 +36,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 
-@TeleOp(name="biobuzz_teleOp``-", group="Linear OpMode")
+@TeleOp(name="biobuzz_teleOp", group="Linear OpMode")
 public class biobuzz_teleOp extends LinearOpMode {
 
     // Declare OpMode members for each of the 4 motors.
@@ -175,11 +175,11 @@ public class biobuzz_teleOp extends LinearOpMode {
          //   } else {shootingmotortop.setVelocity(0);}
 
 
-            if (gamepad2.left_stick_y > .3){
+            if (gamepad2.left_stick_y < -.3){
                 intakemotor.setDirection(DcMotorSimple.Direction.FORWARD);
                 intakemotor.setVelocity(-1000);
 
-            } else if (gamepad2.left_stick_y < -.3) {
+            } else if (gamepad2.left_stick_y > .3) {
                 intakemotor.setDirection(DcMotorSimple.Direction.REVERSE);
                 intakemotor.setVelocity(-1000);
             } else {
@@ -187,13 +187,13 @@ public class biobuzz_teleOp extends LinearOpMode {
             }
 
 
-         //   if (gamepad2.right_stick_y> 0.3) {
+           if (gamepad2.right_stick_y> 0.3) {
          //       outakeservotop.setPower(1);
-         //   } else if (gamepad2.right_stick_y< -0.3) {
-         //       outakeservobottom.setPower(1);
-         //   } else {
-         //       outakeservotop.setPower(0);
-         //       outakeservobottom.setPower(0);
-         //   }
+            } else if (gamepad2.right_stick_y< -0.3) {
+                outakeservobottom.setPower(1);
+            } else {
+          //      outakeservotop.setPower(0);
+                outakeservobottom.setPower(0);
+            }
         }
     }}

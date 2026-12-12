@@ -70,11 +70,11 @@ public class blue_line_side_auto extends LinearOpMode {
     private DcMotor backLeftDrive = null;
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
- //   private DcMotorEx shootingmotorbottom = null;
-    private DcMotorEx shootingmotortop = null;
+    private DcMotorEx shootingmotorbottom = null;
+    //private DcMotorEx shootingmotortop = null;
     private DcMotorEx intakemotor = null;
  //   private CRServo outakeservotop = null;
- //   private CRServo outakeservobottom = null;
+    private CRServo outakeservobottom = null;
     private IMU             imu         = null;      // Control/Expansion Hub IMU
 
     private double          headingError  = 0;
@@ -124,10 +124,10 @@ private ElapsedTime runtime = new ElapsedTime();
         frontRightDrive = hardwareMap.get(DcMotor.class, "frontright_drive");
         backLeftDrive = hardwareMap.get(DcMotor.class, "backleft_drive");
         backRightDrive= hardwareMap.get(DcMotor.class, "backright_drive");
-  //      shootingmotorbottom = hardwareMap.get(DcMotorEx.class, "shooting_motor_left");
-        shootingmotortop = hardwareMap.get(DcMotorEx.class, "shooting_motor_right");
+        shootingmotorbottom = hardwareMap.get(DcMotorEx.class, "shooting_motor_left");
+   //     shootingmotortop = hardwareMap.get(DcMotorEx.class, "shooting_motor_right");
   //      outakeservotop = hardwareMap.get(CRServo.class, "outake_servo_top");
-  //      outakeservobottom = hardwareMap.get(CRServo.class, "outake_servo_bottom");
+       outakeservobottom = hardwareMap.get(CRServo.class, "outake_servo_bottom");
         intakemotor= hardwareMap.get(DcMotorEx.class, "intake_motor");
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
@@ -138,8 +138,8 @@ private ElapsedTime runtime = new ElapsedTime();
         frontRightDrive.setDirection(DcMotor.Direction.REVERSE);
         backRightDrive.setDirection(DcMotor.Direction.REVERSE);
 
-  //      shootingmotorbottom.setDirection(DcMotor.Direction.REVERSE);
-        shootingmotortop.setDirection(DcMotor.Direction.REVERSE);
+       shootingmotorbottom.setDirection(DcMotor.Direction.REVERSE);
+       // shootingmotortop.setDirection(DcMotor.Direction.REVERSE);
         intakemotor.setDirection(DcMotor.Direction.REVERSE);
         /* The next two lines define Hub orientation.
          * The Default Orientation (shown) is when a hub is mounted horizontally with the printed logo pointing UP and the USB port pointing FORWARD.
@@ -160,16 +160,16 @@ private ElapsedTime runtime = new ElapsedTime();
         frontRightDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         backLeftDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         backRightDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-   //     shootingmotorbottom.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        shootingmotortop.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        shootingmotorbottom.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+      //  shootingmotortop.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         intakemotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
         frontLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         frontRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-    //    shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        //    shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+      //  shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intakemotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -177,8 +177,8 @@ private ElapsedTime runtime = new ElapsedTime();
         backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
 
-   //     shootingmotorbottom.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        shootingmotortop.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
+        shootingmotorbottom.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+      //  shootingmotortop.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
         intakemotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
 
         runtime.reset();
@@ -194,8 +194,8 @@ private ElapsedTime runtime = new ElapsedTime();
         frontRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-   //     shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+     //   shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intakemotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         imu.resetYaw();
 
@@ -308,7 +308,7 @@ private ElapsedTime runtime = new ElapsedTime();
         runtime.reset();
         while (opModeIsActive()){
             if (runtime.seconds() <.5){
-//                shootingmotorbottom.setVelocity(2250);
+               shootingmotorbottom.setVelocity(2250);
             }
 
             else {
@@ -344,14 +344,14 @@ private ElapsedTime runtime = new ElapsedTime();
         runtime.reset();
         while (opModeIsActive()){
             if (runtime.seconds() <4){
-//                shootingmotorbottom.setVelocity(2250);
+               shootingmotorbottom.setVelocity(2250);
                 intakemotor.setVelocity(2000);
-//                outakeservobottom.setPower(1000);
+                outakeservobottom.setPower(1000);
             }
             else {
-//                shootingmotorbottom.setVelocity(0);
+                shootingmotorbottom.setVelocity(0);
                 intakemotor.setVelocity(0);
-//                outakeservobottom.setPower(0);
+               outakeservobottom.setPower(0);
                 return;
             }
         }}
