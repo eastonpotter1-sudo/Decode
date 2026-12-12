@@ -82,6 +82,7 @@ public class biobuzz_teleOp extends LinearOpMode {
         shootingmotorbottom.setDirection(DcMotor.Direction.FORWARD);
       //  shootingmotortop.setDirection(DcMotor.Direction.REVERSE);
         intakemotor.setDirection(DcMotor.Direction.FORWARD);
+        outakeservobottom.setDirection(CRServo.Direction.REVERSE);
 
         frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
@@ -165,35 +166,38 @@ public class biobuzz_teleOp extends LinearOpMode {
             telemetry.addData("Shooting Velocity Bottom (pollen):",speedleft);
             telemetry.update();
 
+            if(gamepad1.a){
+                intakemotor.setDirection(DcMotorSimple.Direction.REVERSE);
+                intakemotor.setVelocity(-1000);
+            }else if(gamepad1.y) {
+                intakemotor.setDirection(DcMotorSimple.Direction.FORWARD);
+                intakemotor.setVelocity(-1000);
+            }else{intakemotor.setVelocity(0);
 
             if (gamepad2.right_trigger > .05) {
                 shootingmotorbottom.setVelocity(speedright);
             } else {shootingmotorbottom.setVelocity(0);}
 
-         //   if (gamepad2.left_trigger > .05) {
-         //       shootingmotortop.setVelocity(speedright);
-         //   } else {shootingmotortop.setVelocity(0);}
 
 
-            if (gamepad2.left_stick_y < -.3){
+            if (gamepad2.left_stick_y > .3){
                 intakemotor.setDirection(DcMotorSimple.Direction.FORWARD);
                 intakemotor.setVelocity(-1000);
 
-            } else if (gamepad2.left_stick_y > .3) {
+            } else if (gamepad2.left_stick_y<-.3 ) {
                 intakemotor.setDirection(DcMotorSimple.Direction.REVERSE);
                 intakemotor.setVelocity(-1000);
             } else {
-                intakemotor.setPower(0);
+                intakemotor.setVelocity(0);
             }
 
 
-           if (gamepad2.right_stick_y> 0.3) {
-         //       outakeservotop.setPower(1);
-            } else if (gamepad2.right_stick_y< -0.3) {
+           if (gamepad2.a) {
                 outakeservobottom.setPower(1);
+            } else if (gamepad2.y) {
+                outakeservobottom.setPower(-1);
             } else {
-          //      outakeservotop.setPower(0);
                 outakeservobottom.setPower(0);
             }
         }
-    }}
+    }}}

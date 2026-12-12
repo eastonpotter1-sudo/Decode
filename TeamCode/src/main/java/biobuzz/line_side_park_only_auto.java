@@ -14,7 +14,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 
-@Autonomous(name="sqaure_side_park", group="Robot")
+@Autonomous(name="line_side_park", group="Robot")
 
 public class line_side_park_only_auto extends LinearOpMode {
 
@@ -24,9 +24,9 @@ public class line_side_park_only_auto extends LinearOpMode {
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
     private DcMotorEx shootingmotorbottom = null;
-    private DcMotorEx shootingmotortop = null;
+ //   private DcMotorEx shootingmotortop = null;
     private DcMotorEx intakemotor = null;
-    private CRServo outakeservotop = null;
+ //   private CRServo outakeservotop = null;
     private CRServo outakeservobottom = null;
     private IMU             imu         = null;      // Control/Expansion Hub IMU
 
@@ -78,8 +78,8 @@ private ElapsedTime runtime = new ElapsedTime();
         backLeftDrive = hardwareMap.get(DcMotor.class, "backleft_drive");
         backRightDrive= hardwareMap.get(DcMotor.class, "backright_drive");
         shootingmotorbottom = hardwareMap.get(DcMotorEx.class, "shooting_motor_left");
-        shootingmotortop = hardwareMap.get(DcMotorEx.class, "shooting_motor_right");
-        outakeservotop = hardwareMap.get(CRServo.class, "outake_servo_top");
+     //   shootingmotortop = hardwareMap.get(DcMotorEx.class, "shooting_motor_right");
+     //   outakeservotop = hardwareMap.get(CRServo.class, "outake_servo_top");
         outakeservobottom = hardwareMap.get(CRServo.class, "outake_servo_bottom");
         intakemotor= hardwareMap.get(DcMotorEx.class, "intake_motor");
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
@@ -92,7 +92,7 @@ private ElapsedTime runtime = new ElapsedTime();
         backRightDrive.setDirection(DcMotor.Direction.REVERSE);
 
         shootingmotorbottom.setDirection(DcMotor.Direction.REVERSE);
-        shootingmotortop.setDirection(DcMotor.Direction.REVERSE);
+     //   shootingmotortop.setDirection(DcMotor.Direction.REVERSE);
         intakemotor.setDirection(DcMotor.Direction.REVERSE);
         /* The next two lines define Hub orientation.
          * The Default Orientation (shown) is when a hub is mounted horizontally with the printed logo pointing UP and the USB port pointing FORWARD.
@@ -114,7 +114,7 @@ private ElapsedTime runtime = new ElapsedTime();
         backLeftDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         backRightDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         shootingmotorbottom.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        shootingmotortop.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+     //   shootingmotortop.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         intakemotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
         frontLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -122,7 +122,7 @@ private ElapsedTime runtime = new ElapsedTime();
         backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+      //  shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intakemotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -131,7 +131,7 @@ private ElapsedTime runtime = new ElapsedTime();
         backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
 
         shootingmotorbottom.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        shootingmotortop.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
+     //   shootingmotortop.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
         intakemotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
 
         runtime.reset();
@@ -148,7 +148,7 @@ private ElapsedTime runtime = new ElapsedTime();
         backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+     //   shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intakemotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         imu.resetYaw();
 
@@ -161,7 +161,7 @@ private ElapsedTime runtime = new ElapsedTime();
 
 
 
-        sleep(30);
+        sleep(300);
         driveforwardtemp();
         telemetry.addData("Path", "Complete");
         telemetry.update();
@@ -245,7 +245,7 @@ private ElapsedTime runtime = new ElapsedTime();
     public void driveforwardtemp() {
         runtime.reset();
         while (opModeIsActive()){
-            if (runtime.seconds() <.3){
+            if (runtime.seconds() <1.4){
                 frontLeftDrive.setPower(.5);
                 frontRightDrive.setPower(.5);
                 backLeftDrive.setPower(.5);
@@ -269,30 +269,30 @@ private ElapsedTime runtime = new ElapsedTime();
                 return;
             }
         }}
-    public void spintop() {
-        runtime.reset();
-        while (opModeIsActive()){
-            if (runtime.seconds() <.5){
-                shootingmotortop.setVelocity(2500);
-            }
+//    public void spintop() {
+//        runtime.reset();
+//        while (opModeIsActive()){
+//            if (runtime.seconds() <.5){
+//                shootingmotortop.setVelocity(2500);
+//            }
 
-            else {
-                return;
-            }
-        }}
-    public void spinboth() {
-        runtime.reset();
-        while (opModeIsActive()){
-            if (runtime.seconds() <.5){
-                shootingmotorbottom.setVelocity(2250);
-                shootingmotortop.setVelocity(2500);
+//            else {
+//                return;
+//            }
+//        }}
+//    public void spinboth() {
+//        runtime.reset();
+//        while (opModeIsActive()){
+//            if (runtime.seconds() <.5){
+//                shootingmotorbottom.setVelocity(2250);
+//                shootingmotortop.setVelocity(2500);
+//
+ //            }
 
-            }
-
-            else {
-                return;
-            }
-        }}
+//            else {
+//                return;
+//            }
+//        }}
 
     public void shootbottom() {
         runtime.reset();
@@ -309,40 +309,40 @@ private ElapsedTime runtime = new ElapsedTime();
                 return;
             }
         }}
-    public void shoottop() {
-        runtime.reset();
-        while (opModeIsActive()){
-            if (runtime.seconds() <4){
-                shootingmotortop.setVelocity(2500);
-                intakemotor.setVelocity(2000);
-                outakeservotop.setPower(1000);
-            }
-            else {
-                shootingmotortop.setVelocity(0);
-                intakemotor.setVelocity(0);
-                outakeservotop.setPower(0);
-                return;
-            }
-        }}
-    public void shootboth() {
-        runtime.reset();
-        while (opModeIsActive()){
-            if (runtime.seconds() <4){
-                shootingmotorbottom.setVelocity(2250);
-                shootingmotortop.setVelocity(2500);
-                intakemotor.setVelocity(2000);
-                outakeservobottom.setPower(1000);
-                outakeservotop.setPower(1000);
-            }
-            else {
-                shootingmotortop.setVelocity(0);
-                shootingmotorbottom.setVelocity(0);
-                intakemotor.setVelocity(0);
-                outakeservobottom.setPower(0);
-                outakeservotop.setPower(0);
-                return;
-            }
-        }}
+//    public void shoottop() {
+//        runtime.reset();
+//        while (opModeIsActive()){
+//            if (runtime.seconds() <4){
+ //               shootingmotortop.setVelocity(2500);
+ //               intakemotor.setVelocity(2000);
+ //               outakeservotop.setPower(1000);
+  //          }
+ //           else {
+ //               shootingmotortop.setVelocity(0);
+ //               intakemotor.setVelocity(0);
+ //               outakeservotop.setPower(0);
+ //               return;
+ //           }
+ //       }}
+ //   public void shootboth() {
+ //       runtime.reset();
+ //       while (opModeIsActive()){
+//            if (runtime.seconds() <4){
+//                shootingmotorbottom.setVelocity(2250);
+//                shootingmotortop.setVelocity(2500);
+//                intakemotor.setVelocity(2000);
+//                outakeservobottom.setPower(1000);
+//                outakeservotop.setPower(1000);
+//            }
+//            else {
+//                shootingmotortop.setVelocity(0);
+//                shootingmotorbottom.setVelocity(0);
+ //               intakemotor.setVelocity(0);
+//                outakeservobottom.setPower(0);
+//                outakeservotop.setPower(0);
+//                return;
+//            }
+//        }}
     public void intake() {
         runtime.reset();
         while (opModeIsActive()){
@@ -409,7 +409,7 @@ private ElapsedTime runtime = new ElapsedTime();
             backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+ //           shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         }
     }
 
@@ -465,7 +465,7 @@ private ElapsedTime runtime = new ElapsedTime();
             backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+   //         shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         }
     }
     public void strafeleft(double maxDriveSpeed,
@@ -520,7 +520,7 @@ private ElapsedTime runtime = new ElapsedTime();
             backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+     //       shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         }
     }
     public void driveStraightIntake(double maxDriveSpeed,
@@ -580,7 +580,7 @@ private ElapsedTime runtime = new ElapsedTime();
             backLeftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             backRightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-            shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+       //     shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         }
     }
     public void turnToHeading(double maxTurnSpeed, double heading) {
