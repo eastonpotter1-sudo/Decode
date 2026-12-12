@@ -46,10 +46,10 @@ public class biobuzz_teleOp extends LinearOpMode {
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
     private DcMotorEx shootingmotorbottom = null;
-    private DcMotorEx shootingmotortop = null;
+   // private DcMotorEx shootingmotortop = null;
     private DcMotorEx intakemotor = null;
-   private CRServo outakeservotop = null;
-    private CRServo outakeservobottom = null;
+ // private CRServo outakeservotop = null;
+   private CRServo outakeservobottom = null;
 
     @Override
     public void runOpMode() {
@@ -60,18 +60,18 @@ public class biobuzz_teleOp extends LinearOpMode {
         frontRightDrive = hardwareMap.get(DcMotor.class, "frontright_drive");
         backLeftDrive = hardwareMap.get(DcMotor.class, "backleft_drive");
         backRightDrive= hardwareMap.get(DcMotor.class, "backright_drive");
-        shootingmotortop= hardwareMap.get(DcMotorEx.class, "shooting_motor_left");
-        shootingmotorbottom= hardwareMap.get(DcMotorEx.class, "shooting_motor_right");
+     //   shootingmotortop= hardwareMap.get(DcMotorEx.class, "shooting_motor_right");
+        shootingmotorbottom= hardwareMap.get(DcMotorEx.class, "shooting_motor_left");
         intakemotor= hardwareMap.get(DcMotorEx.class, "intake_motor");
-       outakeservotop = hardwareMap.get(CRServo.class, "outake_servo_top");
+      // outakeservotop = hardwareMap.get(CRServo.class, "outake_servo_top");
         outakeservobottom = hardwareMap.get(CRServo.class, "outake_servo_bottom");
 
         shootingmotorbottom.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        shootingmotortop.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+      //  shootingmotortop.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         intakemotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
         shootingmotorbottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+      //  shootingmotortop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intakemotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         frontLeftDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -80,7 +80,7 @@ public class biobuzz_teleOp extends LinearOpMode {
         backRightDrive.setDirection(DcMotor.Direction.REVERSE);
 
         shootingmotorbottom.setDirection(DcMotor.Direction.FORWARD);
-        shootingmotortop.setDirection(DcMotor.Direction.REVERSE);
+      //  shootingmotortop.setDirection(DcMotor.Direction.REVERSE);
         intakemotor.setDirection(DcMotor.Direction.FORWARD);
 
         frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -89,8 +89,11 @@ public class biobuzz_teleOp extends LinearOpMode {
         backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
 
         shootingmotorbottom.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        shootingmotortop.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
+       // shootingmotortop.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
         intakemotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior. BRAKE);
+
+        int speedleft = 1500;
+        int speedright = 1500;
 
         // Wait for the game to start (driver presses START)
         telemetry.addData("Status", "Initialized");
@@ -140,26 +143,15 @@ public class biobuzz_teleOp extends LinearOpMode {
             backLeftDrive.setPower(backLeftPower);
             backRightDrive.setPower(backRightPower);
 
-            int[] speedleftarray ={0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100, 1150, 1200, 1250};
-            int[] speedrightarray ={0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100, 1150, 1200, 1250};
-
-           int currentindexleft =0;
-          int currentindexright =0;
-
-            if (gamepad2.dpadUpWasPressed()) {
-                currentindexleft++;
-            } if (gamepad2.dpadDownWasPressed()) {
-                currentindexleft--;
-            } if (gamepad2.dpadLeftWasPressed()) {
-                currentindexright++;
-           } if (gamepad2.dpadRightWasPressed()) {
-                currentindexright--;
-            }else {
-                return;
+            if (gamepad2.dpad_up){
+                speedright += 50;
+                speedleft += 50;
             }
-            int speedleft =1000 + speedleftarray[currentindexleft];
-            int speedright=1000 + speedrightarray[currentindexright];
-//           1450 left, 1900 right
+
+            if (gamepad2.dpad_down){
+                speedright-=50;
+                speedleft-=50;
+            }
 
             // Show the elapsed game time and wheel power.
             telemetry.addData("Status", "Run Time: " + runtime.toString());
@@ -169,18 +161,18 @@ public class biobuzz_teleOp extends LinearOpMode {
             telemetry.addData("Encoder: FR", frontRightDrive.getCurrentPosition());
             telemetry.addData("Encoder: BL", backLeftDrive.getCurrentPosition());
             telemetry.addData("Encoder: BL", backRightDrive.getCurrentPosition());
-            telemetry.addData("Shooting Velocity Left (pollen):",speedleft);
-            telemetry.addData("Shooting Velocity Right (nectar):",speedright);
+            telemetry.addData("Shooting Velocity Top (nectar):",speedright);
+            telemetry.addData("Shooting Velocity Bottom (pollen):",speedleft);
             telemetry.update();
 
 
             if (gamepad2.right_trigger > .05) {
-                shootingmotorbottom.setVelocity(speedleft);
+                shootingmotorbottom.setVelocity(speedright);
             } else {shootingmotorbottom.setVelocity(0);}
 
-            if (gamepad2.left_trigger > .05) {
-                shootingmotortop.setVelocity(speedright);
-            } else {shootingmotortop.setVelocity(0);}
+         //   if (gamepad2.left_trigger > .05) {
+         //       shootingmotortop.setVelocity(speedright);
+         //   } else {shootingmotortop.setVelocity(0);}
 
 
             if (gamepad2.left_stick_y > .3){
@@ -195,13 +187,13 @@ public class biobuzz_teleOp extends LinearOpMode {
             }
 
 
-            if (gamepad2.right_stick_y> 0.3) {
-                outakeservotop.setPower(1);
-            } else if (gamepad2.right_stick_y< -0.3) {
-                outakeservobottom.setPower(1);
-            } else {
-                outakeservotop.setPower(0);
-                outakeservobottom.setPower(0);
-            }
-
-    }}}
+         //   if (gamepad2.right_stick_y> 0.3) {
+         //       outakeservotop.setPower(1);
+         //   } else if (gamepad2.right_stick_y< -0.3) {
+         //       outakeservobottom.setPower(1);
+         //   } else {
+         //       outakeservotop.setPower(0);
+         //       outakeservobottom.setPower(0);
+         //   }
+        }
+    }}
