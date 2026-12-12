@@ -88,7 +88,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
  *  Remove or comment out the @Disabled line to add this OpMode to the Driver Station OpMode list
  */
 
-@Autonomous(name="move_side_auto", group="Robot")
+@Autonomous(name="Extra wrong", group="Robot")
 
 public class move_side_auto extends LinearOpMode {
 

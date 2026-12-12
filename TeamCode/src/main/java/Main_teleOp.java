@@ -37,7 +37,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 
-@TeleOp(name="old_teleOP``-", group="Linear OpMode")
+@TeleOp(name="Wrong TeleOp", group="Linear OpMode")
 public class Main_teleOp extends LinearOpMode {
 
     // Declare OpMode members for each of the 4 motors.

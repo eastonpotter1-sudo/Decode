@@ -36,7 +36,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 
-@TeleOp(name="Current TeleOP", group="Linear OpMode")
+@TeleOp(name="Still Wrong TeleOP", group="Linear OpMode")
 public class Current_teleOp extends LinearOpMode {
 
     // Declare OpMode members for each of the 4 motors.

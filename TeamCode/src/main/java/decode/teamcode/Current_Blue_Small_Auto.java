@@ -13,7 +13,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 
-@Autonomous(name="current_blue_small_auto", group="Robot")
+@Autonomous(name="wrong one", group="Robot")
 
 public class Current_Blue_Small_Auto extends LinearOpMode {
 

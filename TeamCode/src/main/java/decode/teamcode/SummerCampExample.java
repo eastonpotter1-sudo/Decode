@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.util.Range;
 //These are loops, hardware, and robotcore functions we will be importing to use.
 // All of these tools are nearly always used in FTC coding.
 
-@TeleOp(name="Summer Camp Example Code (TankDrive)", group="Linear OpMode")
+@TeleOp(name="Extra not", group="Linear OpMode")
 // This line is simply stating the name of the code and what group of code it falls under
 
 public class SummerCampExample extends LinearOpMode {

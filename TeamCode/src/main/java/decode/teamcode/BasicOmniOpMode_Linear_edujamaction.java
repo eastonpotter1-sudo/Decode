@@ -63,7 +63,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * Remove or comment out the @Disabled line to add this OpMode to the Driver Station OpMode list
  */
 
-@TeleOp(name="Basic: Omni Linear OpMode_Edjumactional", group="Linear OpMode")
+@TeleOp(name="Not this onw", group="Linear OpMode")
 @Disabled
 public class BasicOmniOpMode_Linear_edujamaction extends LinearOpMode {
 
